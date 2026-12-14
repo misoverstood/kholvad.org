@@ -1,6 +1,6 @@
 name: Link check
 
-# Runs every Monday 09:00 UTC, whenever the link data, ignore list or this file changes, and on demand.
+# Runs every Monday 09:00 UTC, whenever the link data, validator, ignore list or this file changes, and on demand.
 on:
   schedule:
     - cron: "0 9 * * 1"
@@ -8,17 +8,30 @@ on:
     branches: [gh-pages]
     paths:
       - "_data/links.yml"
+      - "scripts/validate-links.rb"
       - ".lycheeignore"
       - ".github/workflows/link-check.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
-  issues: write
 
 jobs:
+  # Fails the run (red X, GitHub email) if links.yml is malformed or unsafe.
+  # It runs after the push, so it detects bad data rather than blocking it: fix and push again.
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Validate _data/links.yml
+        run: ruby scripts/validate-links.rb _data/links.yml
+
   lychee:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v6
 

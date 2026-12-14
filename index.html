@@ -86,10 +86,10 @@ footer p{margin:.25rem 0}
 <ul class="tree" id="tree">
 {%- for s in site.data.links %}
   <li class="section">
-    <div class="row"><span class="dir">{{ s.section }}/</span><span class="count" data-total="{{ s.links.size }}">({{ s.links.size }})</span></div>
+    <div class="row"><span class="dir">{{ s.section | escape }}/</span><span class="count" data-total="{{ s.links.size }}">({{ s.links.size }})</span></div>
     <ul>
     {%- for l in s.links %}
-      <li class="item" data-name="{{ l.name | downcase | escape }}"><div class="row"><span class="pre" aria-hidden="true">{% if forloop.last %}└── {% else %}├── {% endif %}</span><span><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name | escape }}</a>{% if l.directory %}<span class="tag">directory</span>{% endif %}</span></div></li>
+      <li class="item" data-name="{{ l.name | downcase | escape }}"><div class="row"><span class="pre" aria-hidden="true">{% if forloop.last %}└── {% else %}├── {% endif %}</span><span><a href="{{ l.url | escape }}" target="_blank" rel="noopener">{{ l.name | escape }}</a>{% if l.directory %}<span class="tag">directory</span>{% endif %}</span></div></li>
     {%- endfor %}
     </ul>
   </li>

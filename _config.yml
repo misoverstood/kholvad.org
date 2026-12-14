@@ -4,3 +4,4 @@ timezone: America/Toronto
 exclude:
   - README.md
   - docs
+  - scripts
