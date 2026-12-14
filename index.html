@@ -8,9 +8,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kholvad.org</title>
-<meta name="description" content="Career pages for {{ total }} public sector employers in Toronto, Ontario and Canada.">
+<meta name="description" content="An independent list of {{ total }} career links for public sector and related employers in Toronto, Ontario and Canada.">
 <meta property="og:title" content="kholvad.org">
-<meta property="og:description" content="Career pages for {{ total }} public sector employers in Toronto, Ontario and Canada.">
+<meta property="og:description" content="An independent list of {{ total }} career links for public sector and related employers in Toronto, Ontario and Canada.">
 <meta property="og:url" content="https://kholvad.org/">
 <meta property="og:type" content="website">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -75,11 +75,11 @@ footer p{margin:.25rem 0}
 <body>
 <main>
 <h1 class="root">kholvad.org/</h1>
-<p class="intro">Career pages for {{ total }} public sector employers in Toronto, Ontario and Canada. Links marked directory lead to a list of more employers.</p>
+<p class="intro">An independent list of {{ total }} career links for public sector and related employers in Toronto, Ontario and Canada. Links marked directory lead to a list of more employers.</p>
 
 <div class="filter" id="filter" hidden>
   <label for="q">filter</label>
-  <input id="q" type="search" placeholder="Search {{ total }} employers" autocomplete="off" spellcheck="false">
+  <input id="q" type="search" placeholder="Search {{ total }} links" autocomplete="off" spellcheck="false">
 </div>
 <p class="sr-only" id="status" role="status" aria-live="polite"></p>
 
@@ -95,10 +95,10 @@ footer p{margin:.25rem 0}
   </li>
 {%- endfor %}
 </ul>
-<p class="empty" id="empty" hidden>No employers match that search. Try a shorter word.</p>
+<p class="empty" id="empty" hidden>Nothing matches that search. Try a shorter word.</p>
 
 <footer>
-  <p>{{ total }} links, updated {{ site.time | date: "%Y-%m-%d" }}.</p>
+  <p>{{ total }} links. Site built {{ site.time | date: "%Y-%m-%d" }}.</p>
   <nav class="links-ring" data-links-ring aria-label="My other sites"></nav>
 </footer>
 </main>
@@ -111,10 +111,10 @@ footer p{margin:.25rem 0}
   function announce(term,n){
     clearTimeout(timer);
     timer=setTimeout(function(){
-      status.textContent=!term?'Showing all '+all+' employers.'
-        :n===0?'No employers match.'
-        :n===1?'1 employer matches.'
-        :n+' employers match.';
+      status.textContent=!term?'Showing all '+all+' links.'
+        :n===0?'No links match.'
+        :n===1?'1 link matches.'
+        :n+' links match.';
     },500);
   }
   function redraw(){
