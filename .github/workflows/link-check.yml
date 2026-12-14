@@ -16,28 +16,39 @@ on:
 permissions:
   contents: read
 
+# One run at a time, so two runs can't open duplicate issues.
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
 jobs:
   # Fails the run (red X, GitHub email) if links.yml is malformed or unsafe.
   # It runs after the push, so it detects bad data rather than blocking it: fix and push again.
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
 
       - name: Validate _data/links.yml
         run: ruby scripts/validate-links.rb _data/links.yml
 
   lychee:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       issues: write
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
 
       - name: Check links
         id: lychee
-        uses: lycheeverse/lychee-action@v2
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           # 403, 406 and 429 are accepted because many government sites block automated checkers.
           # Sites that block completely are listed in .lycheeignore instead.
@@ -56,12 +67,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          n=$(gh issue list --repo ${{ github.repository }} --label broken-links --state open --json number --jq '.[0].number' 2>/dev/null || true)
+          n=$(gh issue list --repo ${{ github.repository }} --label broken-links --state open --json number --jq '.[0].number')
           echo "number=$n" >> "$GITHUB_OUTPUT"
 
       - name: Open or update the issue
         if: steps.lychee.outputs.exit_code != 0
-        uses: peter-evans/create-issue-from-file@v6
+        uses: peter-evans/create-issue-from-file@317443de07254248210a7c9e4ecd6633ed4822fa # v6.1.0
         with:
           title: Broken links found
           content-filepath: ./lychee/out.md
